@@ -1,0 +1,76 @@
+/* General */
+body {
+    background: linear-gradient(120deg, #e0f7fa, #f1f8e9);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 80px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1e3c72;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Headings */
+.heading {
+    font-weight: 700;
+    color: #1e3c72;
+}
+
+.subheading {
+    color: #555;
+    font-size: 15px;
+}
+
+/* Form Card */
+.form-card {
+    border-radius: 15px;
+    border: none;
+    background-color: #ffffff;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #1e3c72;
+    box-shadow: 0 0 0 0.1rem rgba(30,60,114,0.25);
+}
+
+/* Button */
+.btn-predict {
+    background-color: #1e3c72;
+    color: #ffffff;
+    border-radius: 30px;
+    font-weight: 600;
+    padding: 10px 30px;
+    transition: 0.3s;
+}
+
+.btn-predict:hover {
+    background-color: #16325c;
+    transform: translateY(-2px);
+}
+
+/* Result Card */
+.result-card {
+    background-color: #ffffff;
+    border-left: 6px solid #1e3c72;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+}

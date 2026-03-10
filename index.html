@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AQI Prediction System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark fixed-top">
+    <span class="navbar-brand mx-auto">
+        🌍 Air Quality Index Prediction Using Machine Learning
+    </span>
+</nav>
+
+<div class="container main-container">
+
+    <!-- Title -->
+    <div class="text-center mb-4">
+        <h2 class="heading">Enter Air Pollutant Values</h2>
+        <p class="subheading">Predict AQI Class and AQI Value instantly</p>
+    </div>
+
+    <!-- Form -->
+    <form action="/predict" method="post">
+
+        <div class="card shadow-lg form-card">
+            <div class="card-body">
+
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>PM2.5 (µg/m³)</label>
+                            <input type="number" name="PM2" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>PM10 (µg/m³)</label>
+                            <input type="number" name="PM10" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nitric Oxide (NO)</label>
+                            <input type="number" name="NO" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nitrogen Dioxide (NO₂)</label>
+                            <input type="number" name="NO2" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>NOx</label>
+                            <input type="number" name="NOx" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ammonia (NH₃)</label>
+                            <input type="number" name="NH3" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Carbon Monoxide (CO)</label>
+                            <input type="number" name="CO" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Sulphur Dioxide (SO₂)</label>
+                            <input type="number" name="SO2" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ozone (O₃)</label>
+                            <input type="number" name="O3" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Benzene</label>
+                            <input type="number" name="Benzene" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Toluene</label>
+                            <input type="number" name="Toluene" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Xylene</label>
+                            <input type="number" name="Xylene" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-predict px-5">
+                        Predict AQI
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+    <!-- Results -->
+    {% if prediction_text %}
+    <div class="result-card mt-4">
+        <h4>{{ prediction_text }}</h4>
+        <h5>{{ prediction_text1 }}</h5>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>© 2026 AQI Prediction System | Machine Learning Project</p>
+</footer>
+
+</body>
+</html>
